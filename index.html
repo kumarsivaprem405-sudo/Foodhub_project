@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FoodHub | Order from many restaurants</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;800&family=Hind:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <strong>FoodHub</strong>
+  <button id="homeBtn">Home</button>
+  <button id="cartBtn">Cart (<span id="cartCount">0</span>)</button>
+</nav>
+<main>
+  <section id="home" class="view">
+    <h1>What would you like to eat today?</h1>
+    <p>Pick a restaurant to see its menu.</p>
+  </section>
+
+  <section id="menu" class="view" hidden>
+    <button class="back">Back to Restaurants</button>
+    <div id="menuHead"></div>
+    <h2>Special offers</h2>
+    <div id="offers"></div>
+  </section>
+
+  <div id="filters">
+    <input id="search" type="search" placeholder="Search restaurant or food" aria-label="Search">
+    <select id="category" aria-label="Category"><option value="all">All categories</option></select>
+    <select id="price" aria-label="Price range">
+      <option value="all">Any price</option><option value="0-60">Up to ₹60</option>
+      <option value="61-150">₹61 to ₹150</option><option value="151-9999">Above ₹150</option>
+    </select>
+    <select id="rating" aria-label="Rating">
+      <option value="0">Any rating</option><option value="4">4.0 and up</option><option value="4.5">4.5 and up</option>
+    </select>
+    <span id="sortBtns" hidden>
+      <button data-sort="low">Low Price to High Price</button>
+      <button data-sort="high">High Price to Low Price</button>
+    </span>
+  </div>
+  <div id="grid" class="grid"></div>
+
+  <section id="cart" class="view" hidden>
+    <button class="back">Back to Restaurants</button>
+    <h2>Your cart</h2>
+    <div id="cartItems"></div>
+    <div id="bill"></div>
+    <button id="clearBtn">Clear cart</button>
+    <button id="checkoutBtn" class="primary">Checkout</button>
+  </section>
+
+  <section id="checkout" class="view" hidden>
+    <button class="back">Back to Restaurants</button>
+    <h2>Checkout</h2>
+    <form id="orderForm" novalidate>
+      <label>Customer name <input id="cName"></label>
+      <label>Phone number <input id="cPhone" inputmode="numeric" maxlength="10"></label>
+      <label>Delivery address <textarea id="cAddress" rows="3"></textarea></label>
+      <div id="summary"></div>
+      <p>Demo only. No payment is taken.</p>
+      <button class="primary">Place Order</button>
+    </form>
+  </section>
+
+  <section id="done" class="view" hidden></section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
